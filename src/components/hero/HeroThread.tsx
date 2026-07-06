@@ -77,7 +77,7 @@ export default function HeroThread({ delayBase = 0 }: { delayBase?: number }) {
       transition={{ 
         height: { duration: 2.5, delay: delayBase + 0.2, ease: [0.76, 0, 0.24, 1] }
       }}
-      className="absolute left-[85%] md:left-[58%] top-0 w-[1px] bg-[#C8102E] z-40 origin-top"
+      className="absolute left-[90%] md:left-[58%] top-0 w-[1px] bg-[#C8102E] z-40 origin-top"
     >
       <motion.div 
         style={{ y: smoothY }} 

@@ -2,7 +2,9 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 import PrintMarks from "@/components/ui/PrintMarks";
+import { EXHIBITIONS } from "@/data/laboratory";
 
 export default function Laboratory() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,35 +53,84 @@ export default function Laboratory() {
           
           {/* Column 1 */}
           <motion.div style={{ y: y1 }} className="flex flex-col gap-8 md:gap-12 mt-0 md:mt-24">
-            <div className="aspect-[3/4] bg-[#111] border border-white/10 relative group overflow-hidden flex flex-col items-center justify-center p-8">
-              <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-white/30 uppercase">EXHIBIT: 004-A</div>
-              <div className="absolute inset-0 halftone-bg opacity-20 invert"></div>
-              <h4 className="font-display text-6xl md:text-8xl absolute -left-12 opacity-10 group-hover:opacity-50 transition-opacity">01</h4>
-              <span className="font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-white/50 z-10">Generative Geometry</span>
-            </div>
+            <Link href={`/lab/${EXHIBITIONS[0].slug}`} prefetch={true} className="block group outline-none">
+              <motion.div 
+                whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
+                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+                className="aspect-[3/4] bg-[#111] border border-white/10 relative overflow-hidden flex flex-col justify-end p-6 md:p-8 group-hover:border-[var(--accent-red)] transition-colors duration-500"
+              >
+                <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-white/30 uppercase group-hover:text-[var(--accent-red)] transition-colors">Exhibit 001</div>
+                <div className="absolute inset-0 halftone-bg opacity-20 invert group-hover:scale-105 transition-transform duration-700 ease-out"></div>
+                <div className="relative z-10">
+                  <h3 className="font-display text-3xl md:text-4xl text-white mb-2">{EXHIBITIONS[0].title}</h3>
+                  <p className="font-serif italic text-xs md:text-sm text-white/60 mb-6">{EXHIBITIONS[0].subtitle}</p>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-red)] flex items-center gap-2 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                    Explore Interfaces →
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
           </motion.div>
 
           {/* Column 2 */}
           <motion.div style={{ y: y2 }} className="flex flex-col gap-8 md:gap-12">
-             <div className="aspect-square bg-[var(--accent-red)] border border-red-500 relative group overflow-hidden flex flex-col items-center justify-center p-8 mix-blend-screen">
-               <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-black/50 uppercase">SPEC: HEX #C1121F</div>
-               <span className="font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-black text-center mix-blend-difference font-bold">Noir Print Simulation</span>
-            </div>
+            <Link href={`/lab/${EXHIBITIONS[1].slug}`} prefetch={true} className="block group outline-none">
+              <motion.div 
+                whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
+                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+                className="aspect-square bg-[#1a1a1a] border border-white/10 relative overflow-hidden flex flex-col justify-end p-6 md:p-8 group-hover:border-[var(--accent-red)] transition-colors duration-500"
+              >
+                <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-white/30 uppercase group-hover:text-[var(--accent-red)] transition-colors">Exhibit 002</div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-0"></div>
+                <div className="relative z-10">
+                  <h3 className="font-display text-3xl md:text-4xl text-white mb-2">{EXHIBITIONS[1].title}</h3>
+                  <p className="font-serif italic text-xs md:text-sm text-white/60 mb-6">{EXHIBITIONS[1].subtitle}</p>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-red)] flex items-center gap-2 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                    View Identity →
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
             
-            <div className="aspect-[4/3] bg-white text-black relative group overflow-hidden flex flex-col items-center justify-center p-8">
-               <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-black/40 uppercase">REF: LUMINANCE</div>
-               <span className="font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-black/50 text-center font-bold">High Contrast Film</span>
-            </div>
+            <Link href={`/lab/${EXHIBITIONS[2].slug}`} prefetch={true} className="block group outline-none">
+              <motion.div 
+                whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
+                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+                className="aspect-[4/3] bg-white text-black relative overflow-hidden flex flex-col justify-end p-6 md:p-8 group-hover:bg-[var(--accent-red)] transition-colors duration-500"
+              >
+                <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-black/40 uppercase group-hover:text-white transition-colors">Exhibit 003</div>
+                <div className="relative z-10">
+                  <h3 className="font-display text-3xl md:text-4xl text-black group-hover:text-white transition-colors mb-2">{EXHIBITIONS[2].title}</h3>
+                  <p className="font-serif italic text-xs md:text-sm text-black/60 group-hover:text-white/80 transition-colors mb-6">{EXHIBITIONS[2].subtitle}</p>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-black flex items-center gap-2 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-white transition-all duration-500">
+                    Open Archive →
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
           </motion.div>
 
           {/* Column 3 */}
           <motion.div style={{ y: y3 }} className="flex flex-col gap-8 md:gap-12 mt-0 md:mt-48">
-             <div className="aspect-[3/4] bg-[#1a1a1a] border border-white/5 relative group overflow-hidden flex flex-col items-center justify-center p-8 grayscale group-hover:grayscale-0 transition-all duration-700">
-               <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-white/30 uppercase">EXHIBIT: 004-C</div>
-               <span className="font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-white/50 text-center z-10">Editorial Typography Overlay</span>
-               {/* Massive overlapping text inside card */}
-               <h3 className="absolute font-display text-[8vw] text-white/5 whitespace-nowrap -rotate-90 pointer-events-none">EXPERIMENTAL</h3>
-            </div>
+            <Link href={`/lab/${EXHIBITIONS[3].slug}`} prefetch={true} className="block group outline-none">
+              <motion.div 
+                whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
+                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
+                className="aspect-[3/4] bg-[#0a0a0a] border border-white/5 relative overflow-hidden flex flex-col justify-end p-6 md:p-8 group-hover:border-[var(--accent-red)] transition-colors duration-500"
+              >
+                <div className="absolute top-4 left-4 font-mono text-[8px] tracking-widest text-white/30 uppercase group-hover:text-[var(--accent-red)] transition-colors">Exhibit 004</div>
+                <div className="absolute inset-0 halftone-bg opacity-10 group-hover:scale-105 transition-transform duration-700 ease-out"></div>
+                <h3 className="absolute right-0 top-1/2 -translate-y-1/2 font-display text-[6vw] md:text-[4vw] text-white/5 whitespace-nowrap -rotate-90 pointer-events-none group-hover:text-[var(--accent-red)]/5 transition-colors">EXPERIMENTAL</h3>
+                
+                <div className="relative z-10">
+                  <h3 className="font-display text-3xl md:text-4xl text-white mb-2">{EXHIBITIONS[3].title}</h3>
+                  <p className="font-serif italic text-xs md:text-sm text-white/60 mb-6">{EXHIBITIONS[3].subtitle}</p>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-red)] flex items-center gap-2 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500">
+                    View Experiments →
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
           </motion.div>
 
         </div>

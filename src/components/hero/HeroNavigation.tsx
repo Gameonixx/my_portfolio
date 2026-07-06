@@ -52,7 +52,7 @@ export default function HeroNavigation({ delayBase = 0 }: { delayBase?: number }
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: delayBase, ease: [0.76, 0, 0.24, 1] }}
-      className="absolute top-8 left-6 md:left-12 z-50 flex gap-8 font-mono text-[10px] md:text-xs tracking-widest uppercase"
+      className="absolute top-8 left-6 md:left-12 z-50 flex flex-wrap gap-x-[clamp(1rem,4vw,2rem)] gap-y-2 w-[calc(100vw-3rem)] font-mono text-[clamp(0.6rem,1.2vw,0.75rem)] tracking-widest uppercase"
     >
       {navItems.map((item) => {
         const isActive = active === item.href;

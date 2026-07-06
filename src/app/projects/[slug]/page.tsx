@@ -7,6 +7,23 @@ import Link from "next/link";
 import PrintMarks from "@/components/ui/PrintMarks";
 import { use } from "react";
 
+// Case Study Components
+import CaseStudyHero from "@/components/case-study/CaseStudyHero";
+import ProblemSection from "@/components/case-study/ProblemSection";
+import SolutionSection from "@/components/case-study/SolutionSection";
+import ArchitectureSection from "@/components/case-study/ArchitectureSection";
+import TimelineSection from "@/components/case-study/TimelineSection";
+import FeatureGrid from "@/components/case-study/FeatureGrid";
+import ChallengeSection from "@/components/case-study/ChallengeSection";
+import ResultsSection from "@/components/case-study/ResultsSection";
+import TechStackSection from "@/components/case-study/TechStackSection";
+import GallerySection from "@/components/case-study/GallerySection";
+import ProjectNavigation from "@/components/case-study/ProjectNavigation";
+import ResearchSection from "@/components/case-study/ResearchSection";
+import DesignDecisionsSection from "@/components/case-study/DesignDecisionsSection";
+import LessonsLearnedSection from "@/components/case-study/LessonsLearnedSection";
+import ResourcesSection from "@/components/case-study/ResourcesSection";
+
 export default function ProjectCaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
   const project = PROJECTS.find((p) => p.slug === resolvedParams.slug);
@@ -21,6 +38,114 @@ export default function ProjectCaseStudy({ params }: { params: Promise<{ slug: s
     damping: 30,
     restDelta: 0.001
   });
+
+  // Dynamically build sections based on data presence to handle numbering sequentially
+  const formatIndex = (i: number) => i < 10 ? `0${i}` : `${i}`;
+  const sections: { id: string; label: string; render: React.ReactNode }[] = [];
+
+  if (project.details.problem) {
+    sections.push({
+      id: "problem",
+      label: "Problem",
+      render: <ProblemSection content={project.details.problem} index={formatIndex(sections.length + 1)} key="problem" />
+    });
+  }
+  
+  if (project.details.research) {
+    sections.push({
+      id: "research",
+      label: "Research",
+      render: <ResearchSection content={project.details.research} index={formatIndex(sections.length + 1)} key="research" />
+    });
+  }
+
+  if (project.details.solution) {
+    sections.push({
+      id: "solution",
+      label: "Solution",
+      render: <SolutionSection content={project.details.solution} index={formatIndex(sections.length + 1)} key="solution" />
+    });
+  }
+
+  if (project.details.architecture) {
+    sections.push({
+      id: "architecture",
+      label: "Architecture",
+      render: <ArchitectureSection content={project.details.architecture} index={formatIndex(sections.length + 1)} key="architecture" />
+    });
+  }
+
+  if (project.designDecisions && project.designDecisions.length > 0) {
+    sections.push({
+      id: "design-decisions",
+      label: "Design Decisions",
+      render: <DesignDecisionsSection decisions={project.designDecisions} index={formatIndex(sections.length + 1)} key="design-decisions" />
+    });
+  }
+
+  if (project.timeline && project.timeline.length > 0) {
+    sections.push({
+      id: "timeline",
+      label: "Timeline",
+      render: <TimelineSection timeline={project.timeline} index={formatIndex(sections.length + 1)} key="timeline" />
+    });
+  }
+
+  if (project.features && project.features.length > 0) {
+    sections.push({
+      id: "features",
+      label: "Features",
+      render: <FeatureGrid features={project.features} index={formatIndex(sections.length + 1)} key="features" />
+    });
+  }
+
+  if (project.challenges && project.challenges.length > 0) {
+    sections.push({
+      id: "challenges",
+      label: "Challenges",
+      render: <ChallengeSection challenges={project.challenges} index={formatIndex(sections.length + 1)} key="challenges" />
+    });
+  }
+
+  if ((project.results && project.results.length > 0) || project.details.outcome) {
+    sections.push({
+      id: "results",
+      label: "Results",
+      render: <ResultsSection results={project.results} outcome={project.details.outcome} index={formatIndex(sections.length + 1)} key="results" />
+    });
+  }
+
+  if (project.gallery && project.gallery.length > 0) {
+    sections.push({
+      id: "gallery",
+      label: "Gallery",
+      render: <GallerySection gallery={project.gallery} index={formatIndex(sections.length + 1)} key="gallery" />
+    });
+  }
+
+  if (project.techStack && project.techStack.length > 0) {
+    sections.push({
+      id: "tech-stack",
+      label: "Tech Stack",
+      render: <TechStackSection techStack={project.techStack} index={formatIndex(sections.length + 1)} key="tech-stack" />
+    });
+  }
+
+  if (project.lessonsLearned && project.lessonsLearned.length > 0) {
+    sections.push({
+      id: "lessons-learned",
+      label: "Lessons Learned",
+      render: <LessonsLearnedSection lessons={project.lessonsLearned} index={formatIndex(sections.length + 1)} key="lessons-learned" />
+    });
+  }
+
+  if (project.githubUrl || project.demoUrl || project.techDocUrl || project.architecturePdfUrl || project.presentationUrl) {
+    sections.push({
+      id: "resources",
+      label: "Resources",
+      render: <ResourcesSection project={project} index={formatIndex(sections.length + 1)} key="resources" />
+    });
+  }
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] pb-32">
@@ -43,135 +168,28 @@ export default function ProjectCaseStudy({ params }: { params: Promise<{ slug: s
 
       <main className="w-full max-w-[1440px] mx-auto px-6 md:px-12 mt-12 md:mt-24">
         
-        {/* Header Section */}
-        <header className="mb-24 md:mb-32">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-            className="flex gap-4 font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)] items-center mb-8"
-          >
-            <span>{project.year}</span>
-            <div className="w-12 h-px bg-current"></div>
-            <span style={{ color: project.accent }}>{project.roles.join(" / ")}</span>
-          </motion.div>
-
-          <motion.h1 
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.1, ease: [0.76, 0, 0.24, 1] }}
-            className="font-display text-[15vw] md:text-[10vw] leading-[0.8] uppercase tracking-tighter mb-12"
-          >
-            {project.title}
-          </motion.h1>
-
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="flex flex-wrap gap-6"
-          >
-            <motion.a 
-              href={project.demoUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              aria-label="View Live Demo"
-              className="bg-[var(--text-primary)] text-[var(--bg-primary)] px-8 py-4 font-mono text-sm tracking-[0.2em] uppercase focus:outline-none focus:ring-4 focus:ring-[var(--accent-red)]/50 transition-all hover:bg-[var(--accent-red)]"
-            >
-              Live Demo
-            </motion.a>
-            <motion.a 
-              href={project.githubUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              aria-label="View GitHub Repository"
-              className="border-2 border-[var(--text-primary)] text-[var(--text-primary)] px-8 py-4 font-mono text-sm tracking-[0.2em] uppercase focus:outline-none focus:ring-4 focus:ring-[var(--accent-red)]/50 transition-all hover:text-[var(--accent-red)] hover:border-[var(--accent-red)]"
-            >
-              GitHub Repo
-            </motion.a>
-          </motion.div>
-        </header>
-
-        {/* Hero Image Block */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
-          className="w-full h-[60vh] md:h-[80vh] bg-[#111] mb-32 relative overflow-hidden flex items-center justify-center border border-[var(--text-primary)]"
-        >
-          <div className="absolute inset-0 halftone-bg opacity-20 invert mix-blend-screen pointer-events-none"></div>
-          <span className="font-mono text-sm tracking-[0.3em] uppercase text-white/50 border border-white/20 px-6 py-3">
-            Cinematic Hero Asset Placeholder
-          </span>
-        </motion.div>
+        <CaseStudyHero project={project} />
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-24 items-start">
           
           <div className="md:col-span-4 sticky top-12 md:top-32 hidden md:block border-l-2 border-[var(--text-primary)] pl-6">
-            <h2 className="font-display text-4xl uppercase mb-6">Index</h2>
-            <ul className="flex flex-col gap-4 font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)]">
-              <li>01 / Problem</li>
-              <li>02 / Research</li>
-              <li>03 / Solution</li>
-              <li>04 / Architecture</li>
-              <li>05 / Outcome</li>
+            <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] uppercase mb-6">Index</h2>
+            <ul className="flex flex-col gap-4 font-mono text-[clamp(0.6rem,1vw,0.75rem)] uppercase tracking-widest text-[var(--text-secondary)]">
+              {sections.map((section, i) => (
+                <li key={section.id}>
+                  {formatIndex(i + 1)} / {section.label}
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="md:col-span-8 flex flex-col gap-24">
-            
-            <section>
-              <h2 className="font-display text-5xl md:text-7xl uppercase mb-8 pb-4 border-b border-black/10">01 / Problem</h2>
-              <p className="font-serif italic text-xl md:text-3xl leading-relaxed text-[var(--text-primary)]">
-                {project.details.problem}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-5xl md:text-7xl uppercase mb-8 pb-4 border-b border-black/10">02 / Research</h2>
-              <p className="font-sans font-light text-lg md:text-xl leading-relaxed text-[var(--text-secondary)]">
-                {project.details.research}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-5xl md:text-7xl uppercase mb-8 pb-4 border-b border-black/10">03 / Solution</h2>
-              <p className="font-serif italic text-xl md:text-3xl leading-relaxed text-[var(--text-primary)] border-l-4 border-[var(--accent-red)] pl-6">
-                {project.details.solution}
-              </p>
-            </section>
-
-            {/* Architecture Diagram Placeholder */}
-            <div className="w-full h-[50vh] bg-[var(--paper-warm)] border-2 border-[var(--text-primary)] border-dashed flex items-center justify-center mix-blend-multiply my-12">
-               <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--text-primary)]">
-                 Architecture / Systems Diagram Placeholder
-               </span>
-            </div>
-
-            <section>
-              <h2 className="font-display text-5xl md:text-7xl uppercase mb-8 pb-4 border-b border-black/10">04 / Architecture & Tech</h2>
-              <p className="font-sans font-light text-lg md:text-xl leading-relaxed text-[var(--text-secondary)] mb-8">
-                {project.details.architecture}
-              </p>
-            </section>
-
-            <section>
-              <h2 className="font-display text-5xl md:text-7xl uppercase mb-8 pb-4 border-b border-black/10">05 / Outcome</h2>
-              <div className="bg-[var(--text-primary)] text-[var(--bg-primary)] p-8 md:p-12 relative overflow-hidden">
-                <div className="absolute inset-0 halftone-bg opacity-30 invert mix-blend-screen"></div>
-                <p className="relative z-10 font-serif italic text-2xl md:text-4xl leading-snug">
-                  {project.details.outcome}
-                </p>
-              </div>
-            </section>
-
+          <div className="md:col-span-8 flex flex-col gap-16 md:gap-24">
+            {sections.map((section) => section.render)}
           </div>
         </div>
+
+        <ProjectNavigation currentSlug={project.slug} />
 
       </main>
     </div>

@@ -39,7 +39,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: delayBase + 0.6, ease: [0.76, 0, 0.24, 1] }}
-                  className="font-display text-[23vw] md:text-[13vw] leading-[0.75] tracking-tight uppercase text-[#C8102E] m-0 whitespace-nowrap"
+                  className="font-display text-[clamp(4rem,13vw,16rem)] leading-[0.75] tracking-tight uppercase text-[#C8102E] m-0 whitespace-nowrap"
                 >
                   KAVYA
                 </motion.h1>
@@ -47,7 +47,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 1, delay: delayBase + 0.7, ease: [0.76, 0, 0.24, 1] }}
-                  className="font-display text-[23vw] md:text-[13vw] leading-[0.75] tracking-tight uppercase text-[#C8102E] m-0 whitespace-nowrap -mt-[2vw] md:-mt-[1.5vw]"
+                  className="font-display text-[clamp(4rem,13vw,16rem)] leading-[0.75] tracking-tight uppercase text-[#C8102E] m-0 whitespace-nowrap -mt-[clamp(0.5rem,1.5vw,1.5rem)]"
                 >
                   SRIVASTAVA
                 </motion.h1>
@@ -61,7 +61,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column (40%) */}
-          <div className="md:col-span-5 relative w-full h-[55vh] md:h-[85vh] order-1 md:order-2 z-10">
+          <div className="md:col-span-5 relative w-full h-[40vh] min-h-[300px] md:h-[85vh] md:min-h-0 order-1 md:order-2 z-10">
             {isClient && <HeroImage delayBase={delayBase} />}
           </div>
 

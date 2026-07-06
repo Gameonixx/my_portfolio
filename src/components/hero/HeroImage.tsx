@@ -14,7 +14,7 @@ export default function HeroImage({ delayBase = 0 }: { delayBase?: number }) {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2, delay: delayBase + 0.4, ease: [0.76, 0, 0.24, 1] }}
-        className="relative w-full md:w-[95%] aspect-square flex items-end justify-center z-20"
+        className="relative h-[85%] md:h-auto md:w-[95%] aspect-square flex items-end justify-center z-20 max-w-full"
       >
         <div className="absolute inset-0 bg-[#E8E4DB] rounded-full overflow-hidden shadow-inner">
           <Image
