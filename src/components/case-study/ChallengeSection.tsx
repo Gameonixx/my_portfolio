@@ -5,7 +5,7 @@ export default function ChallengeSection({ challenges, index }: { challenges?: C
 
   return (
     <section>
-      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-black/10">
+      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-[var(--grid-line)]">
         {index} / Challenges
       </h2>
       <div className="flex flex-col gap-8 md:gap-12">

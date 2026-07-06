@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #F8F4EE;
+  --color-bg-primary: #F8F4EC;
   --color-text-primary: #111111;
   --color-accent-red: #C1121F;
-  --color-text-secondary: #575757;
+  --color-text-secondary: #555555;
   --color-paper-warm: #EEE7DC;
   --color-off-white: #FCFBF8;
+  --color-grid-line: #D8D2C8;
 
   --font-sans: "Inter", sans-serif;
   --font-display: "Bebas Neue", sans-serif;
@@ -16,12 +17,13 @@
 
 @layer base {
   :root {
-    --bg-primary: #F8F4EE;
+    --bg-primary: #F8F4EC;
     --text-primary: #111111;
     --accent-red: #C1121F;
-    --text-secondary: #575757;
+    --text-secondary: #555555;
     --paper-warm: #EEE7DC;
     --off-white: #FCFBF8;
+    --grid-line: #D8D2C8;
   }
 
   body {

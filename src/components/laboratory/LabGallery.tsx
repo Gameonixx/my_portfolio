@@ -8,7 +8,7 @@ export default function LabGallery({ items }: { items: GalleryItem[] }) {
 
   return (
     <section className="mb-24 md:mb-48">
-      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-[var(--text-primary)]/20">
+      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-[var(--grid-line)]">
         Selected Works
       </h2>
       
@@ -23,18 +23,19 @@ export default function LabGallery({ items }: { items: GalleryItem[] }) {
             className={`flex flex-col group ${item.featured ? 'md:col-span-2' : ''}`}
           >
             {/* Elegant Placeholder Frame */}
-            <div className={`w-full ${item.featured ? 'aspect-video' : 'aspect-[4/3]'} bg-[var(--text-primary)] relative overflow-hidden mb-6`}>
-              <div className="absolute inset-0 halftone-bg opacity-20 invert mix-blend-screen pointer-events-none z-10"></div>
+            <div className={`w-full ${item.featured ? 'aspect-video' : 'aspect-[4/3]'} bg-white border border-[var(--grid-line)] shadow-sm relative overflow-hidden mb-6 group-hover:border-[var(--text-primary)]/20 transition-colors`}>
+              <div className="absolute inset-0 halftone-bg opacity-5 pointer-events-none z-10"></div>
               {item.thumbnail ? (
                 <img 
                   src={item.thumbnail} 
                   alt={item.title || "Gallery Item"} 
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]"
+                  className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]"
                   loading="lazy"
                 />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center border border-[var(--bg-primary)]/20 m-4 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--bg-primary)]/50">
+                <div className="absolute inset-0 flex items-center justify-center group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-red)] border border-[var(--grid-line)] px-4 py-2 bg-white shadow-sm flex items-center gap-3 relative z-10">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-red)] hidden md:block"></span>
                     Artwork Placeholder
                   </span>
                 </div>

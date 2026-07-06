@@ -5,7 +5,7 @@ export default function LessonsLearnedSection({ lessons, index }: { lessons?: Le
 
   return (
     <section>
-      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-black/10">
+      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-[var(--grid-line)]">
         {index} / Lessons Learned
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">

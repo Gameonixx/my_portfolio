@@ -71,7 +71,7 @@ export default function ProjectCaseStudy({ params }: { params: Promise<{ slug: s
     sections.push({
       id: "architecture",
       label: "Architecture",
-      render: <ArchitectureSection content={project.details.architecture} index={formatIndex(sections.length + 1)} key="architecture" />
+      render: <ArchitectureSection content={project.details.architecture} image={project.architectureImage} index={formatIndex(sections.length + 1)} key="architecture" />
     });
   }
 

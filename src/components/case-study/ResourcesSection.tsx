@@ -17,7 +17,7 @@ export default function ResourcesSection({ project, index }: { project: ProjectD
 
   return (
     <section>
-      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-black/10">
+      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-[var(--grid-line)]">
         {index} / Resources
       </h2>
       <div className="flex flex-col border-t-2 border-[var(--text-primary)]">
@@ -27,7 +27,7 @@ export default function ResourcesSection({ project, index }: { project: ProjectD
             href={resource.url} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="group flex justify-between items-center py-6 border-b-2 border-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-primary)] transition-colors px-4"
+            className="group flex flex-col md:flex-row justify-between items-start md:items-center py-6 md:py-8 border-b border-[var(--grid-line)] transition-colors hover:bg-white px-4 -mx-4"
           >
             <span className="font-display text-[clamp(1.5rem,3vw,2.5rem)] uppercase">
               {resource.label}

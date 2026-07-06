@@ -14,6 +14,8 @@ export type ProjectData = {
   architecturePdfUrl?: string;
   presentationUrl?: string;
   caseStudyUrl: string;
+  heroImage?: string;
+  architectureImage?: string;
   details: {
     problem: string;
     research: string;
@@ -54,12 +56,14 @@ export const PROJECTS: ProjectData[] = [
     bgColor: "#EEE7DC",
     accent: "#C1121F",
     gridRef: "GRID-A1-X",
-    githubUrl: "YOUR_GITHUB_LINK",
-    demoUrl: "YOUR_VERCEL_LINK",
+    githubUrl: "https://github.com/Gameonixx",
+    demoUrl: "https://github.com/Gameonixx",
     techDocUrl: "",
     architecturePdfUrl: "",
     presentationUrl: "",
     caseStudyUrl: "/projects/trustlayer-ai",
+    heroImage: "/images/projects/trustlayer/hero.png",
+    architectureImage: "/images/projects/trustlayer/workflow.png",
     details: {
       problem: "Generative AI has dramatically reduced the cost of producing convincing fake resumes, forged certificates and manipulated PDF documents.\n\nTraditional verification workflows still depend heavily on manual review, making recruitment, admissions and compliance both slow and vulnerable to fraud.\n\nMost existing OCR systems successfully extract text, but they cannot determine whether the document itself should be trusted.\n\nTrustLayer AI was built to become the missing trust layer between uploaded documents and human decision-making.",
       research: "Early experimentation revealed that no individual verification technique was sufficiently reliable.\n\nOCR accurately extracted text but ignored metadata.\n\nMetadata revealed hidden information but not semantic inconsistencies.\n\nLarge Language Models understood context but occasionally hallucinated.\n\nThis research led to a hybrid verification pipeline where multiple independent verification engines collaborate before producing a final confidence score.\n\nEvery module contributes evidence rather than making the final decision alone.",
@@ -210,44 +214,44 @@ export const PROJECTS: ProjectData[] = [
     ],
     gallery: [
       {
-        src: "",
+        src: "/images/projects/trustlayer/workflow.png",
         alt: "TrustLayer AI Homepage",
         caption: "Editorial landing page introducing the AI trust infrastructure.",
         colSpan: 2
       },
       {
-        src: "",
+        src: "/images/projects/trustlayer/features.png",
         alt: "Document Upload",
         caption: "Secure document upload interface supporting PDF verification."
       },
       {
-        src: "",
+        src: "/images/projects/trustlayer/upload.png",
         alt: "Trust Score Dashboard",
         caption: "Confidence score generated after combining all verification engines."
       },
       {
-        src: "",
+        src: "/images/projects/trustlayer/analysis.png",
         alt: "Metadata Analysis",
         caption: "Hidden document metadata extracted and analysed before AI reasoning."
       },
       {
-        src: "",
+        src: "/images/projects/trustlayer/report-overview.png",
         alt: "OCR Output",
         caption: "OCR pipeline extracting structured textual information from uploaded documents."
       },
       {
-        src: "",
+        src: "/images/projects/trustlayer/report-details.png",
         alt: "Verification Pipeline",
         caption: "Visual representation of the complete TrustLayer AI architecture.",
         colSpan: 2
       },
       {
-        src: "",
+        src: "/images/projects/trustlayer/timeline.png",
         alt: "Claim Verification",
         caption: "AI-assisted verification of factual claims extracted from documents."
       },
       {
-        src: "",
+        src: "/images/projects/trustlayer/dashboard.png",
         alt: "Final Report",
         caption: "Comprehensive verification report presented to the end user."
       }
@@ -642,8 +646,8 @@ export const PROJECTS: ProjectData[] = [
     bgColor: "#DCE1E3",
     accent: "#1A3A3A",
     gridRef: "GRID-D4-W",
-    githubUrl: "#",
-    demoUrl: "#",
+    githubUrl: "https://github.com/Gameonixx",
+    demoUrl: "https://github.com/Gameonixx",
     caseStudyUrl: "/projects/blue-carbon-chain",
     details: {
       problem: "The voluntary carbon market lacked transparency, making it difficult for corporations to verify that their investments actually funded ecological restoration.",

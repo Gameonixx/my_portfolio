@@ -5,7 +5,7 @@ export default function TimelineSection({ timeline, index }: { timeline?: Timeli
 
   return (
     <section>
-      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-black/10">
+      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-[var(--grid-line)]">
         {index} / Timeline
       </h2>
       <div className="flex flex-col gap-10 md:gap-12 border-l-2 border-[var(--text-primary)] pl-6 md:pl-12 ml-2 md:ml-4">

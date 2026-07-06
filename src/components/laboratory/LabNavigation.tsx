@@ -10,7 +10,7 @@ export default function LabNavigation({ currentSlug }: { currentSlug: string }) 
   const nextExhibition = currentIndex < EXHIBITIONS.length - 1 ? EXHIBITIONS[currentIndex + 1] : EXHIBITIONS[0];
 
   return (
-    <nav className="border-t border-[var(--text-primary)]/20 mt-24 md:mt-48 pt-12 md:pt-24 mb-24">
+    <nav className="border-t border-[var(--grid-line)] mt-24 md:mt-48 pt-12 md:pt-24 mb-24">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-0">
         
         {/* Previous */}

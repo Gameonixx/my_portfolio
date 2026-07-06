@@ -3,7 +3,7 @@ export default function TechStackSection({ techStack, index }: { techStack?: str
 
   return (
     <section>
-      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-black/10">
+      <h2 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase mb-8 md:mb-12 pb-4 border-b border-[var(--grid-line)]">
         {index} / Tech Stack
       </h2>
       <div className="flex flex-wrap gap-3 md:gap-4">

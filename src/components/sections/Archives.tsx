@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import PrintMarks from "@/components/ui/PrintMarks";
+import Image from "next/image";
 
 import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
