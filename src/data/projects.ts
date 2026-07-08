@@ -272,10 +272,11 @@ export const PROJECTS: ProjectData[] = [
     bgColor: "#E5E4DF",
     accent: "#111111",
     gridRef: "GRID-B2-Y",
-    githubUrl: "#",
-    demoUrl: "#",
-    architecturePdfUrl: "#",
+    githubUrl: "https://github.com/Gameonixx/TalentBridge",
+    demoUrl: "https://talent-bridge-kappa.vercel.app/login",
+    architecturePdfUrl: "",
     caseStudyUrl: "/projects/talentbridge",
+    heroImage: "/images/projects/talentbridge/hero.png",
     details: {
       problem: "Most colleges still manage placements through spreadsheets, WhatsApp groups and scattered Google Forms. Students frequently miss opportunities, recruiters struggle to filter candidates, and placement cells spend significant time managing repetitive administrative work. There was no centralized platform capable of handling the complete recruitment lifecycle.",
       research: "Interviews with students and placement coordinators revealed three major bottlenecks: fragmented communication, poor visibility into recruitment progress, and manual candidate shortlisting. Existing ERP systems solved administration but lacked a modern student-first recruitment workflow.",
@@ -425,25 +426,54 @@ export const PROJECTS: ProjectData[] = [
     ],
     gallery: [
       {
-        src: "/projects/talentbridge/dashboard.jpg",
+        src: "/images/projects/talentbridge/student-dashboard.png",
         alt: "Student Dashboard",
         caption: "Student Dashboard",
         colSpan: 2
       },
       {
-        src: "/projects/talentbridge/recruiter.jpg",
-        alt: "Recruiter Portal",
-        caption: "Recruiter Portal"
+        src: "/images/projects/talentbridge/student-profile.png",
+        alt: "Student Profile",
+        caption: "Student Profile"
       },
       {
-        src: "/projects/talentbridge/admin.jpg",
-        alt: "Admin Dashboard",
-        caption: "Placement Dashboard"
+        src: "/images/projects/talentbridge/joblistings.png",
+        alt: "Job Listings",
+        caption: "Job Listings"
       },
       {
-        src: "/projects/talentbridge/analytics.jpg",
-        alt: "Analytics",
-        caption: "Placement Analytics"
+        src: "/images/projects/talentbridge/resume-upload.png",
+        alt: "Resume Upload",
+        caption: "Resume Management",
+        colSpan: 2
+      },
+      {
+        src: "/images/projects/talentbridge/recruiter-dashboard.png",
+        alt: "Recruiter Dashboard",
+        caption: "Recruiter Portal",
+        colSpan: 2
+      },
+      {
+        src: "/images/projects/talentbridge/applicant-tracking.png",
+        alt: "Applicant Tracking",
+        caption: "Applicant Tracking"
+      },
+      {
+        src: "/images/projects/talentbridge/ai-interview-questions.png",
+        alt: "AI Interview Assistant",
+        caption: "AI Interview Assistant"
+      },
+      {
+        src: "/images/projects/talentbridge/admin-dashboard.png",
+        alt: "Placement Admin Dashboard",
+        caption: "Admin Dashboard",
+        colSpan: 2
+      },
+      {
+        src: "/images/projects/talentbridge/analytics.png",
+        alt: "Analytics / Reports",
+        caption: "Placement Analytics",
+        colSpan: 2
       }
     ]
   },
@@ -462,10 +492,11 @@ export const PROJECTS: ProjectData[] = [
     bgColor: "#EBEAE5",
     accent: "#575757",
     gridRef: "GRID-C3-Z",
-    githubUrl: "#",
-    demoUrl: "#",
-    architecturePdfUrl: "#",
+    githubUrl: "https://github.com/Gameonixx/Safe-Surf-AI-",
+    demoUrl: "https://safe-surf-ai-abyf.vercel.app",
+    architecturePdfUrl: "",
     caseStudyUrl: "/projects/safesurf-ai",
+    heroImage: "/images/projects/safesurf/hero.png",
     details: {
       problem: "Modern phishing attacks evolve faster than traditional blacklist-based security systems. Users often encounter fake login pages, cloned banking websites and malicious URLs that appear legitimate, resulting in credential theft and financial fraud. Existing browser protection reacts too late and rarely explains why a website is dangerous.",
       research: "Research into recent phishing campaigns revealed that attackers frequently generate disposable domains and visually clone trusted websites within minutes. Static rule-based detection struggled against these rapidly changing threats. This highlighted the need for a behavioral AI system capable of evaluating websites in real time.",
@@ -615,28 +646,53 @@ export const PROJECTS: ProjectData[] = [
     ],
     gallery: [
       {
-        src: "/projects/safesurf/dashboard.jpg",
-        alt: "Threat Dashboard",
-        caption: "Security Dashboard",
+        src: "/images/projects/safesurf/dashboard.png",
+        alt: "Main Dashboard",
+        caption: "Main Dashboard section",
         colSpan: 2
       },
       {
-        src: "/projects/safesurf/url-analysis.jpg",
-        alt: "URL Scanner",
-        caption: "URL Risk Analysis"
+        src: "/images/projects/safesurf/website-analysis.png",
+        alt: "Website Analysis",
+        caption: "Website Analysis feature"
       },
       {
-        src: "/projects/safesurf/warning.jpg",
-        alt: "Threat Warning",
-        caption: "Real-Time Warning"
+        src: "/images/projects/safesurf/website-analysis-2.png",
+        alt: "Website Analysis Details",
+        caption: "Website Analysis Details / Deep Scan section"
       },
       {
-        src: "/projects/safesurf/analytics.jpg",
-        alt: "Threat Analytics",
-        caption: "Threat Analytics"
+        src: "/images/projects/safesurf/browser-extension.png",
+        alt: "Browser Extension",
+        caption: "Browser Extension feature",
+        colSpan: 2
+      },
+      {
+        src: "/images/projects/safesurf/phishing-detection-email.png",
+        alt: "Email Phishing Detection",
+        caption: "Email Phishing Detection feature"
+      },
+      {
+        src: "/images/projects/safesurf/phishing-detection-messages.png",
+        alt: "SMS Phishing Detection",
+        caption: "SMS / Message Phishing Detection feature"
+      },
+      {
+        src: "/images/projects/safesurf/features.png",
+        alt: "Platform Features",
+        caption: "Platform Features section",
+        colSpan: 2
+      },
+      {
+        src: "/images/projects/safesurf/analytics.png",
+        alt: "Analytics & Insights",
+        caption: "Analytics & Insights section",
+        colSpan: 2
       }
     ]
   },
+  // Temporarily disabled per user request
+  /*
   {
     slug: "blue-carbon-chain",
     title: "Blue Carbon",
@@ -657,4 +713,5 @@ export const PROJECTS: ProjectData[] = [
       outcome: "Secured $2M in initial offset commitments and provided transparent funding directly to local coastal communities."
     }
   }
+  */
 ];

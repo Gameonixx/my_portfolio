@@ -25,12 +25,6 @@ export default function FixedFolio() {
       {/* Percentage Indicator (Lower Right) */}
       <div className="fixed bottom-6 right-6 md:bottom-12 md:right-12 z-50 pointer-events-none mix-blend-difference text-[#F8F4EE] flex flex-col items-end gap-2">
         
-        {/* Editorial Print Metadata */}
-        <div className="hidden md:flex gap-4 font-mono text-[9px] tracking-[0.2em] uppercase opacity-40 mb-1">
-          <span>VOL. 1</span>
-          <span>NEW DELHI</span>
-          <span>EDITION: {new Date().getFullYear()}</span>
-        </div>
 
         <div className="flex items-center gap-4">
           <span className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-50">IDX</span>

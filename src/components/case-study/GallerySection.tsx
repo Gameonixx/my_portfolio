@@ -41,7 +41,7 @@ const GalleryMedia = ({ item }: { item: GalleryItem }) => {
           src={item.src} 
           alt={item.alt}
           fill
-          className="object-contain p-2"
+          className="object-cover object-top"
           sizes="(max-width: 768px) 100vw, 50vw"
           onError={() => setHasError(true)}
         />

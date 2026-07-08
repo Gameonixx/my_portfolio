@@ -80,7 +80,7 @@ export default function CaseStudyHero({ project }: { project: ProjectData }) {
             src={project.heroImage} 
             alt={`${project.title} Hero Image`}
             fill
-            className="object-contain p-4 md:p-8"
+            className="object-cover object-top"
             sizes="100vw"
             priority
           />

@@ -4,12 +4,11 @@ import { motion } from "framer-motion";
 import PrintMarks from "@/components/ui/PrintMarks";
 
 const TIMELINE = [
-  { year: "2026", title: "Creative Technologist", subtitle: "Independent Studio", type: "Role" },
-  { year: "2025", title: "Awwwards Site of the Day", subtitle: "TrustLayer AI", type: "Award" },
-  { year: "2024", title: "Senior Product Designer", subtitle: "InnovateTech", type: "Role" },
-  { year: "2024", title: "Global Hackathon Winner", subtitle: "Web3 Climate Track", type: "Achievement" },
-  { year: "2023", title: "Full Stack Engineer", subtitle: "NextGen Systems", type: "Role" },
-  { year: "2022", title: "Computer Science & Design", subtitle: "University Honors", type: "Education" },
+  { year: "2026", title: "Hackathon Finalist", subtitle: "QuantCraft Hackathon (Galgotias University)", type: "Achievement" },
+  { year: "2026", title: "Brand Designer", subtitle: "Designed and launched Oryze Clothing Brand.", type: "Role" },
+  { year: "2025", title: "Full Stack Developer", subtitle: "Built AI-powered platforms including TalentBridge, TrustLayer AI and SafeSurf AI.", type: "Role" },
+  { year: "2025", title: "Hackathon Finalist", subtitle: "Hack With Uttar Pradesh (Chandigarh University)", type: "Achievement" },
+  { year: "2024", title: "Winner", subtitle: "Tech For Earth (IIC, BBDNIIT)", type: "Achievement" },
 ];
 
 export default function Logbook() {
@@ -35,7 +34,7 @@ export default function Logbook() {
             viewport={{ once: true }}
             className="font-display text-[22vw] leading-[0.7] uppercase m-0 text-[var(--accent-red)] tracking-tighter"
           >
-            History
+            Experience
           </motion.h2>
           {/* Overlapping text */}
           <motion.p
