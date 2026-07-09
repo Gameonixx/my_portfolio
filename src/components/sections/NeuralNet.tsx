@@ -69,7 +69,7 @@ export default function NeuralNet() {
         <span className="font-bold text-[#F8F4EE]">THE NEURAL NET</span>
       </div>
 
-      <div className="relative w-full max-w-[1200px] h-[600px] md:h-[800px] mx-auto mt-24">
+      <div className="relative w-full max-w-[1200px] h-[350px] sm:h-[450px] md:h-[800px] mx-auto mt-12 md:mt-24 scale-90 sm:scale-100 md:scale-100 origin-center">
         
         {/* Lines Layer */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">

@@ -1,13 +1,22 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import PrintMarks from "@/components/ui/PrintMarks";
 import { EXHIBITIONS } from "@/data/laboratory";
 
 export default function Laboratory() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(true);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
@@ -21,8 +30,8 @@ export default function Laboratory() {
     <section ref={containerRef} className="relative min-h-[150vh] bg-[#050505] text-[#F8F4EE] overflow-hidden py-24 md:py-48 border-t-2 border-[var(--text-primary)]">
       <PrintMarks />
       
-      {/* Editorial Metadata Block */}
-      <div className="absolute top-12 left-6 md:left-12 flex flex-col gap-1 font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-white/50 border-l-2 border-white/20 pl-4 z-30 pointer-events-none">
+      {/* Editorial Metadata Block (Desktop) */}
+      <div className="absolute top-12 left-6 md:left-12 hidden md:flex flex-col gap-1 font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase text-white/50 border-l-2 border-white/20 pl-4 z-30 pointer-events-none">
         <span>ISSUE 004</span>
         <span>ENGINEERING</span>
         <span className="font-bold text-white">THE LABORATORY</span>
@@ -31,8 +40,15 @@ export default function Laboratory() {
       {/* Subtle Halftone inverted */}
       <div className="absolute inset-0 halftone-bg opacity-10 pointer-events-none invert mix-blend-screen"></div>
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 relative z-10 pt-8 md:pt-0">
         
+        {/* Editorial Metadata Block (Mobile) */}
+        <div className="flex md:hidden flex-col gap-2 font-mono text-[10px] tracking-[0.25em] uppercase text-white/50 border-l-2 border-white/20 pl-4 z-30 pointer-events-none mb-12">
+          <span>ISSUE 004</span>
+          <span>ENGINEERING</span>
+          <span className="font-bold text-white">THE LABORATORY</span>
+        </div>
+
         {/* Header Overlapping Imagery Area */}
         <div className="flex flex-col items-start mb-24 md:mb-48 border-b border-white/10 pb-12 relative">
           <h2 className="font-display text-[18vw] md:text-[14vw] leading-[0.75] uppercase m-0 tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-white/20 z-10 mix-blend-difference">
@@ -49,15 +65,15 @@ export default function Laboratory() {
         </div>
 
         {/* Masonry / Parallax Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-12 relative">
           
           {/* Column 1 */}
-          <motion.div style={{ y: y1 }} className="flex flex-col gap-8 md:gap-12 mt-0 md:mt-24">
+          <motion.div style={{ y: isMobile ? 0 : y1 }} className="flex flex-col gap-12 md:gap-12 mt-0 md:mt-24">
             <Link href={`/lab/${EXHIBITIONS[0].slug}`} prefetch={true} className="block group outline-none">
               <motion.div 
                 whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
                 transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                className="aspect-[3/4] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500"
+                className="max-md:h-auto max-md:min-h-[420px] md:aspect-[3/4] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500 items-center md:items-start text-center md:text-left"
               >
                 {/* Decorative element: Blueprint Grid */}
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none group-hover:bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] transition-colors duration-500 z-0"></div>
@@ -101,14 +117,14 @@ export default function Laboratory() {
           </motion.div>
 
           {/* Column 2 */}
-          <motion.div style={{ y: y2 }} className="flex flex-col gap-8 md:gap-12">
+          <motion.div style={{ y: isMobile ? 0 : y2 }} className="flex flex-col gap-12 md:gap-12">
             
             {/* Card 2: Brand Identity */}
             <Link href={`/lab/${EXHIBITIONS[1].slug}`} prefetch={true} className="block group outline-none">
               <motion.div 
                 whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
                 transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                className="aspect-square md:aspect-[4/5] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500"
+                className="max-md:h-auto max-md:min-h-[420px] md:aspect-[4/5] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500 items-center md:items-start text-center md:text-left"
               >
                 {/* Decorative element: Large Square */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] aspect-square border border-white/5 pointer-events-none group-hover:border-white/10 transition-colors duration-500 z-0"></div>
@@ -154,7 +170,7 @@ export default function Laboratory() {
               <motion.div 
                 whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
                 transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                className="aspect-[4/3] md:aspect-[3/4] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500"
+                className="max-md:h-auto max-md:min-h-[420px] md:aspect-[3/4] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500 items-center md:items-start text-center md:text-left"
               >
                 {/* Decorative element: Crossing Lines */}
                 <div className="absolute top-1/3 left-0 w-full h-[1px] bg-white/5 pointer-events-none group-hover:bg-white/10 transition-colors duration-500 z-0"></div>
@@ -199,12 +215,12 @@ export default function Laboratory() {
           </motion.div>
 
           {/* Column 3 */}
-          <motion.div style={{ y: y3 }} className="flex flex-col gap-8 md:gap-12 mt-0 md:mt-48">
+          <motion.div style={{ y: isMobile ? 0 : y3 }} className="flex flex-col gap-12 md:gap-12 mt-0 md:mt-48">
             <Link href={`/lab/${EXHIBITIONS[3].slug}`} prefetch={true} className="block group outline-none">
               <motion.div 
                 whileHover={{ y: -4, boxShadow: "0 20px 40px -10px rgba(193, 18, 31, 0.15)" }}
                 transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                className="aspect-[3/4] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500"
+                className="max-md:h-auto max-md:min-h-[420px] md:aspect-[3/4] bg-black border border-white/10 relative overflow-hidden flex flex-col justify-between p-6 md:p-8 group-hover:border-white/30 transition-colors duration-500 items-center md:items-start text-center md:text-left"
               >
                 {/* Decorative element: Concentric Circles */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] aspect-square rounded-full border border-white/5 pointer-events-none group-hover:border-white/10 transition-colors duration-500 z-0"></div>

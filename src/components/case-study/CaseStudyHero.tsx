@@ -73,16 +73,13 @@ export default function CaseStudyHero({ project }: { project: ProjectData }) {
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
-        className="w-full h-[60vh] md:h-[80vh] bg-white mt-16 md:mt-24 relative overflow-hidden flex items-center justify-center border border-[var(--grid-line)] shadow-sm"
+        className="w-full h-auto bg-white mt-16 md:mt-24 relative overflow-hidden flex items-center justify-center border border-[var(--grid-line)] shadow-sm"
       >
         {project.heroImage ? (
-          <Image 
+          <img 
             src={project.heroImage} 
             alt={`${project.title} Hero Image`}
-            fill
-            className="object-cover object-top"
-            sizes="100vw"
-            priority
+            className="w-full h-auto object-contain"
           />
         ) : (
           <>

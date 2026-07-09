@@ -34,7 +34,24 @@ export default function Hero() {
           {/* Left Column (60%) */}
           <div className="md:col-span-7 flex flex-col justify-center order-2 md:order-1 h-full z-20">
             {isClient && (
-              <div className="flex flex-col mt-12 md:mt-32">
+              <motion.div 
+                className="md:hidden w-full flex justify-center mb-4 mt-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: delayBase + 0.5, ease: [0.76, 0, 0.24, 1] }}
+              >
+                <a 
+                  href="/resume/Kavya_Srivastava_Resume.pdf" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="font-mono text-[10px] tracking-widest px-6 py-2 border border-[#111111]/20 rounded-full text-[#111111] uppercase hover:bg-[#C8102E] hover:text-[#F4EEE5] hover:border-[#C8102E] transition-colors duration-300"
+                >
+                  RESUME
+                </a>
+              </motion.div>
+            )}
+            {isClient && (
+              <div className="flex flex-col mt-4 md:mt-32">
                 <motion.h1 
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}

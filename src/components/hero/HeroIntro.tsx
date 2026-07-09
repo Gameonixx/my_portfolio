@@ -21,7 +21,7 @@ export default function HeroIntro() {
           key="intro"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-          className="absolute inset-0 z-[100] bg-black flex items-center justify-center pointer-events-none"
+          className="fixed inset-0 w-[100vw] h-[100vh] z-[999999] bg-black flex items-center justify-center pointer-events-none overflow-hidden"
         >
           <motion.h1
             initial={{ opacity: 0, scale: 0.9, letterSpacing: "0em", y: "0%" }}

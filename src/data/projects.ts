@@ -15,6 +15,7 @@ export type ProjectData = {
   presentationUrl?: string;
   caseStudyUrl: string;
   heroImage?: string;
+  homeHeroImage?: string;
   architectureImage?: string;
   details: {
     problem: string;
@@ -63,6 +64,7 @@ export const PROJECTS: ProjectData[] = [
     presentationUrl: "",
     caseStudyUrl: "/projects/trustlayer-ai",
     heroImage: "/images/projects/trustlayer/hero.png",
+    homeHeroImage: "/images/projects/trustlayer/hero-home.png",
     architectureImage: "/images/projects/trustlayer/workflow.png",
     details: {
       problem: "Generative AI has dramatically reduced the cost of producing convincing fake resumes, forged certificates and manipulated PDF documents.\n\nTraditional verification workflows still depend heavily on manual review, making recruitment, admissions and compliance both slow and vulnerable to fraud.\n\nMost existing OCR systems successfully extract text, but they cannot determine whether the document itself should be trusted.\n\nTrustLayer AI was built to become the missing trust layer between uploaded documents and human decision-making.",
@@ -277,6 +279,7 @@ export const PROJECTS: ProjectData[] = [
     architecturePdfUrl: "",
     caseStudyUrl: "/projects/talentbridge",
     heroImage: "/images/projects/talentbridge/hero.png",
+    homeHeroImage: "/images/projects/talentbridge/hero-home.png",
     details: {
       problem: "Most colleges still manage placements through spreadsheets, WhatsApp groups and scattered Google Forms. Students frequently miss opportunities, recruiters struggle to filter candidates, and placement cells spend significant time managing repetitive administrative work. There was no centralized platform capable of handling the complete recruitment lifecycle.",
       research: "Interviews with students and placement coordinators revealed three major bottlenecks: fragmented communication, poor visibility into recruitment progress, and manual candidate shortlisting. Existing ERP systems solved administration but lacked a modern student-first recruitment workflow.",
@@ -497,6 +500,7 @@ export const PROJECTS: ProjectData[] = [
     architecturePdfUrl: "",
     caseStudyUrl: "/projects/safesurf-ai",
     heroImage: "/images/projects/safesurf/hero.png",
+    homeHeroImage: "/images/projects/safesurf/hero-home.png",
     details: {
       problem: "Modern phishing attacks evolve faster than traditional blacklist-based security systems. Users often encounter fake login pages, cloned banking websites and malicious URLs that appear legitimate, resulting in credential theft and financial fraud. Existing browser protection reacts too late and rarely explains why a website is dangerous.",
       research: "Research into recent phishing campaigns revealed that attackers frequently generate disposable domains and visually clone trusted websites within minutes. Static rule-based detection struggled against these rapidly changing threats. This highlighted the need for a behavioral AI system capable of evaluating websites in real time.",

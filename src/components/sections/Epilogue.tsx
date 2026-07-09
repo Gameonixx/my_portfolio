@@ -42,9 +42,9 @@ export default function Epilogue() {
           whileTap={{ scale: 0.97 }}
           transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
           viewport={{ once: true }}
-          className="mt-16 md:mt-24 border-2 border-[var(--accent-red)] px-8 md:px-16 py-4 md:py-6 font-mono text-sm md:text-xl uppercase tracking-[0.2em] hover:text-[var(--bg-primary)] transition-colors duration-500 bg-transparent relative overflow-hidden group focus:outline-none focus:ring-4 focus:ring-[var(--accent-red)]/50"
+          className="mt-16 md:mt-24 border-2 border-[var(--accent-red)] px-4 sm:px-8 md:px-16 py-4 md:py-6 font-mono text-[9px] sm:text-xs md:text-xl uppercase tracking-normal sm:tracking-widest md:tracking-[0.2em] hover:text-[var(--bg-primary)] transition-colors duration-500 bg-transparent relative overflow-hidden group focus:outline-none focus:ring-4 focus:ring-[var(--accent-red)]/50 text-center break-all sm:break-normal max-w-full"
         >
-          <span className="relative z-10 font-bold group-hover:text-[var(--bg-primary)] transition-colors duration-500">kavyasrivastava8414@gmail.com</span>
+          <span className="relative z-10 font-bold group-hover:text-[var(--bg-primary)] transition-colors duration-500 break-all sm:break-normal">kavyasrivastava8414@gmail.com</span>
           {/* High Contrast Red Fill */}
           <div className="absolute inset-0 bg-[var(--accent-red)] transform origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 z-0 ease-[0.76,0,0.24,1]"></div>
         </motion.a>
@@ -58,8 +58,7 @@ export default function Epilogue() {
           {[
             { label: "GITHUB ↗", href: "https://github.com/Gameonixx" },
             { label: "LINKEDIN ↗", href: "https://www.linkedin.com/in/kavya-srivastava4u/" },
-            { label: "LEETCODE ↗", href: "https://leetcode.com/u/Kavya_Srivastava_/" },
-            { label: "RESUME", href: "#" }
+            { label: "LEETCODE ↗", href: "https://leetcode.com/u/Kavya_Srivastava_/" }
           ].map((link) => (
             <motion.a
               key={link.label}

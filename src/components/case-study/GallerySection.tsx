@@ -16,7 +16,7 @@ const GalleryMedia = ({ item }: { item: GalleryItem }) => {
   const showPlaceholder = !item.src || hasError;
 
   return (
-    <div className="bg-white w-full aspect-video border border-[var(--grid-line)] shadow-sm relative overflow-hidden flex items-center justify-center group-hover:border-[var(--text-primary)]/20 transition-colors">
+    <div className="bg-white w-full h-auto border border-[var(--grid-line)] shadow-sm relative overflow-hidden flex items-center justify-center group-hover:border-[var(--text-primary)]/20 transition-colors">
       {showPlaceholder ? (
         <div className="absolute inset-0 flex items-center justify-center p-4">
           <div className="absolute inset-0 halftone-bg opacity-5 pointer-events-none"></div>
@@ -37,12 +37,10 @@ const GalleryMedia = ({ item }: { item: GalleryItem }) => {
           onError={() => setHasError(true)}
         />
       ) : (
-        <Image 
+        <img 
           src={item.src} 
           alt={item.alt}
-          fill
-          className="object-cover object-top"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          className="w-full h-auto object-contain"
           onError={() => setHasError(true)}
         />
       )}
